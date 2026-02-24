@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style/general.css" />
+    <link rel="stylesheet" href="./style/header.css" />
+    <link rel="stylesheet" href="./style/section.css" />
+    <link rel="stylesheet" href="./style/footer.css" />
+    <link rel="icon" type="jpg/png" href="../icon/website-logo.jpg" />
+    <title>Encryption and Decryption Demo</title>
+  </head>
+  <body>
+    <!-- Header: Mengly + Lyheng -->
+    <header>
+      <div class="header-fixed">
+        <div class="header-left">
+          <a href="https://www.rupp.edu.kh/" target="_blank" title="go to rupp"
+            ><img class="rupp-logo" src="../src/images/rupp.svg" alt=""
+          /></a>
+          <hr />
+          <a
+            href="https://www.fe.rupp.edu.kh/"
+            target="_blank"
+            title="go to faculty"
+            ><img class="faculty-logo" src="../src/images/faculty.svg" alt=""
+          /></a>
+          <img src="../src/images/tittle.svg" alt="" class="title-logo" />
+        </div>
+        <div class="header-right" id="navLinks">
+          <i class="fa-solid fa-xmark" onclick="hideMenu()"></i>
+          <ul>
+            <li>
+              <a href="#content-1"
+                >1. CAESAR CIPHER<i class="fa-solid fa-chevron-down"></i
+              ></a>
+            </li>
+            <li><a href="#content-2">II. GENERAL</a></li>
+            <li>
+              <a href="#content-3">III. AFFINE</a>
+            </li>
+            <li>
+              <a href="#content-4">IV. TRANSPODITION</a>
+            </li>
+            <li>
+              <a href="#content-5"
+                >2. RSA<i class="fa-solid fa-chevron-down"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#content-6"
+                >CREDIT <i class="fa-solid fa-chevron-down"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+        <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+      </div>
+      <div class="header-bg-text">
+        <h1>
+          Encryption <br />
+          Decryption <br />
+          System
+        </h1>
+        <h2 id="content-1">Discrete Math</h2>
+      </div>
+    </header>
+
+    <!-- Section: Mey + Kim + V -->
+    <section class="section-info">
+      <div class="back">
+        <a href="#">
+          <p><i class="fa-solid fa-arrow-left"></i>back</p>
+        </a>
+      </div>
+      <div class="section-info-text">
+        <h1>I.Classical Cryptography</h1>
+        <h2>I.I. Caesar Cipher</h2>
+        <p>
+          One of the earliest and most well-known forms of cryptography was
+          developed by Emperor Julius Caesar. During times of war, he needed a
+          way to send secret messages to his generals. His solution was simple
+          but effective: shift each letter in the alphabet by three positions.
+          For example, the letter A becomes D, B becomes E, and so on. This
+          technique came to be known as the Caesar Cipher.
+        </p>
+        <p class="strong-p">
+          Source:<a href="https://www.dcode.fr/caesar-cipher" target="_blank"
+            >caesarcipher.net</a
+          >
+        </p>
+        <div class="main-img">
+          <img src="../src/images/cryptex.jpg" alt="" />
+        </div>
+        <p>
+          Emperor Julius Caesar made his messages secret by shifting each letter
+          three positions forward in the alphabet. The algorithm to encrypt a
+          message works like this:
+        </p>
+
+        <!-- how to use -->
+        <h3>1. Assign numbers to each letter:</h3>
+        <p>
+          A → 00, B → 01, C → 02, D → 03, E → 04, F → 05, G → 06, H → 07, I →
+          08, J → 09, K → 10, L → 11, M → 12, N → 13, O → 14, P → 15, Q → 16, R
+          → 17, S → 18, T → 19, U → 20, V → 21, W → 22, X → 23, Y → 24, Z → 25
+        </p>
+        <h3>2. Convert the plaintext into numbers:</h3>
+        <p>
+          For example, if the plaintext is UNGSEREYSOPEA, we convert each letter
+          to its corresponding number: UNGSEREYSOPEA → 20 13 06 18 04 17 04 24
+          18 14 15 04 00
+        </p>
+        <h3>3. Encrypt the numbers by adding 3 to each:</h3>
+        <p>
+          20 13 06 18 04 17 04 24 18 14 15 04 00 → (20+3) (13+3) (06+3) (18+3)
+          (04+3) (17+3) (04+3) (24+3) (18+3) (14+3) (15+3) (04+3) (00+3) → 23 16
+          09 21 07 20 07 27 21 17 18 07 03
+        </p>
+        <h3>
+          4. Take the result modulo 26 (to stay within the alphabet range):
+        </h3>
+        <p>
+          23 16 09 21 07 20 07 27 21 17 18 07 03 → 23(mod 26) 16(mod 26) 09(mod
+          26) 21(mod 26) 07(mod 26) 20(mod 26) 07(mod 26) 27(mod 26) 21(mod 26)
+          17(mod 26) 18(mod 26) 07(mod 26) 03(mod 26) → 23 16 09 21 07 20 07 01
+          21 17 18 07 03
+        </p>
+        <h3>5. Convert the numbers back to letters:</h3>
+        <p>
+          So, the ciphertext of the message UNGSEREYSOPEA using Caesar cipher
+          with shift k = 3 is:
+        </p>
+        <h3 class="example">Ek=3 (UNGSEREYSOPEA) = XQJVHUHBVRSHD</h3>
+      </div>
+    </section>
+
+    <section class="section-demo">
+      <div class="demo">
+        <div class="section-info-text">
+          <h1>Caesar Cipher Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="caesar-input" class="input-text"
+                >Enter your text (Plain text or Cipher text):</label
+              >
+              <input
+                type="text"
+                id="caesar-input"
+                class="input-text-all"
+                placeholder="Enter:"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="caesar-encrypt-btn" class="blue-btn">
+                  Encrypt
+                </button>
+                <button id="caesar-decrypt-btn" class="red-btn">Decrypt</button>
+              </div>
+              <div id="content-2" class="result">Result:</div>
+              <div id="caesar-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-info">
+      <div class="section-info-text">
+        <h1>I.II. General Shift Cipher</h1>
+        <p>
+          The General Shift Cipher is a more advanced version of the Caesar
+          Cipher. Instead of a fixed shift of three positions, it allows for any
+          integer value as the shift. This means that you can choose any number
+          to shift the letters in the alphabet, making it more versatile and
+          secure
+        </p>
+      </div>
+    </section>
+
+    <section class="section-demo">
+      <div class="demo">
+        <div class="section-info-text">
+          <h1>General Shift Cipher Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="shift" class="input-text"
+                >Enter your text (Plain text or Cipher text):</label
+              >
+              <input
+                type="text"
+                id="shift-input"
+                class="input-text-all"
+                placeholder="Enter:"
+              />
+              <label for="shift-key" class="input-num"
+                >Enter the key (No Need For Brute Force Attack):</label
+              >
+              <input
+                type="number"
+                id="shift-key"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="shift-encrypt-btn" class="blue-btn">Encrypt</button>
+                <button id="shift-decrypt-btn" class="red-btn">Decrypt</button>
+              </div>
+              <button id="shift-brute-force-btn" class="green-btn">
+                Break Force Attack
+              </button>
+              <div id="content-3" class="result">Result:</div>
+              <div id="shift-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-info">
+      <div class="section-info-text">
+        <h1>I.III. Affine Cipher</h1>
+        <p>
+          The Affine Cipher is a more complex encryption method that combines
+          both a shift and a multiplication operation. It uses two keys: one for
+          the shift and another for the multiplication. The formula for
+          encryption is E(x) = (ax + b) mod 26, where 'a' and 'b' are the keys,
+          and 'x' is the numerical representation of the letter.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-demo">
+      <div class="demo">
+        <div class="section-info-text">
+          <h1>Affine Cipher Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="affine-input" class="input-text"
+                >Enter your text (Plain text or Cipher text):</label
+              >
+              <input
+                type="text"
+                id="affine-input"
+                class="input-text-all"
+                placeholder="Enter:"
+              />
+              <label for="affine-key-a" class="input-text mid-key"
+                >Enter the key a:</label
+              >
+              <input
+                type="number"
+                id="affine-key-a"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+              <label for="affine-key-b" class="input-text mid-key"
+                >Enter the key b:</label
+              >
+              <input
+                type="number"
+                id="affine-key-b"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="affine-encrypt-btn" class="blue-btn">
+                  Encrypt
+                </button>
+                <button id="affine-decrypt-btn" class="red-btn">Decrypt</button>
+              </div>
+              <button id="affine-brute-force-btn" class="green-btn">
+                Break Force Attack
+              </button>
+              <div id="content-4" class="result">Result:</div>
+              <div id="affine-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-info">
+      <div class="section-info-text">
+        <h1>I.IV. Transposition Cipher</h1>
+        <p>
+          In the fascinating world of cryptography, transposition ciphers stand
+          out as one of the oldest and simplest forms of encryption. Rather than
+          changing the actual letters or symbols (as substitution ciphers do),
+          transposition ciphers rearrange the positions of the characters
+          according to a specific system, creating a ciphertext that hides the
+          original message.
+        </p>
+      </div>
+      <div class="iframe-container">
+        <iframe
+          src="https://www.youtube.com/embed/bcyUJK1BvHw?autoplay=1&rel=0&iv_load_policy=3&color=white&playlist=bcyUJK1BvHw"
+          width="560"
+          height="315"
+          title="Transposition Cipher"
+          frameborder="0"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="section-demo">
+      <div class="demo">
+        <div class="section-info-text">
+          <h1>Transposition Cipher Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="transposition-input" class="input-text"
+                >Enter your text (Plain text or Cipher text):</label
+              >
+              <input
+                type="text"
+                id="transposition-input"
+                class="input-text-all"
+                placeholder="Ex: ATTACKATDAWN"
+              />
+              <label for="transposition-key" class="input-text mid-key"
+                >Enter the key:</label
+              >
+              <input
+                type="number"
+                id="transposition-key"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="transposition-encrypt-btn" class="blue-btn">
+                  Encrypt
+                </button>
+                <button id="transposition-decrypt-btn" class="red-btn">
+                  Decrypt
+                </button>
+              </div>
+              <div id="content-5" class="result">Result:</div>
+              <div id="transposition-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-info">
+      <div class="section-info-text">
+        <h1>II.RSA</h1>
+        <h2>II.I. RSA Cryptography</h2>
+        <p>
+          "RSA (Rivest-Shamir-Adleman) is a widely used asymmetric encryption
+          algorithm that relies on the mathematical properties of prime numbers.
+          It was invented in 1977 by Ron Rivest, Adi Shamir, and Leonard
+          Adleman. RSA is based on the difficulty of factoring large composite
+          numbers into their prime factors."
+        </p>
+      </div>
+    </section>
+
+    <section class="section-demo">
+      <div class="demo">
+        <div class="section-info-text">
+          <h1>RSA Keygen Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="rsa-keygen-p" class="input-text"
+                >Enter the first prime number p:</label
+              >
+              <input
+                type="number"
+                id="rsa-keygen-p"
+                class="input-text-all"
+                placeholder="NUM: 3"
+              />
+              <label for="rsa-keygen-q" class="input-text prime-num"
+                >Enter the second prime number q:</label
+              >
+              <input
+                type="number"
+                id="rsa-keygen-q"
+                class="input-text-all prime-num"
+                placeholder="NUM: 11"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="rsa-keygen-btn" class="generate-btn">
+                  Generate Key
+                </button>
+              </div>
+              <div class="result">Result:</div>
+              <div id="rsa-keygen-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+        <br /><br />
+        <div class="section-info-text">
+          <h1>RSA Encrypt Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="rsa-encrypt-input" class="input-text"
+                >Enter your text (Plain text or Cipher text):</label
+              >
+              <input
+                type="text"
+                id="rsa-encrypt-input"
+                class="input-text-all"
+                placeholder="Ex: HELLO"
+              />
+              <label for="rsa-encrypt-key-e" class="input-text mid-key"
+                >Enter the public key(e):</label
+              >
+              <input
+                type="number"
+                id="rsa-encrypt-key-e"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+              <label for="rsa-encrypt-key-n" class="input-text mid-key"
+                >Enter the modulus(n):</label
+              >
+              <input
+                type="number"
+                id="rsa-encrypt-key-n"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+              <div class="btn-wrap">
+                <div class="button-row">
+                  <button id="rsa-encrypt-btn" class="blue-btn">Encrypt</button>
+                </div>
+                <div class="result">Result:</div>
+                <div id="rsa-encrypt-result" class="result-all">No Result</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br /><br />
+        <div class="section-info-text">
+          <h1>RSA Decrypt Demo</h1>
+          <div class="input-flex-1">
+            <div class="id-wrap">
+              <label for="rsa-decrypt-input" class="input-text"
+                >Enter your number (Cipher number):</label
+              >
+              <input
+                type="text"
+                id="rsa-decrypt-input"
+                class="input-text-all"
+                placeholder="Ex: 13 31 11 11 5"
+              />
+              <label for="rsa-decrypt-key-d" class="input-text mid-key"
+                >Enter the private key(d):</label
+              >
+              <input
+                type="number"
+                id="rsa-decrypt-key-d"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+              <label for="rsa-decrypt-key-n" class="input-text mid-key"
+                >Enter the modulus(n):</label
+              >
+              <input
+                type="number"
+                id="rsa-decrypt-key-n"
+                class="input-key-all"
+                placeholder="NUM"
+              />
+            </div>
+            <div class="btn-wrap">
+              <div class="button-row">
+                <button id="rsa-decrypt-btn" class="red-btn">Decrypt</button>
+              </div>
+              <div id="content-6" class="result">Result:</div>
+              <div id="rsa-decrypt-result" class="result-all">No Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer: Mengly + Lyheng -->
+    <footer>
+      <div class="submitted-container">
+        <div class="sub-to">
+          <h1>Submitted to</h1>
+        </div>
+        <div class="sub-info">
+          <h2>Mr. LIM Seyha</h2>
+          <p>Mathematic Lecturer, Royal University Of Phnom Penh, Phnom Penh</p>
+          <p>Feb 10,2026</p>
+        </div>
+      </div>
+      <div class="about-us-container">
+        <div class="text-aboutus">
+          <h1>About Us</h1>
+          <p>
+            The Faculty of Engineering of the Royal University of Phnom Penh was
+            established in 2013 with the vision of training students in the
+            field of engineering to be highly capable, innovative ideas with
+            ethical research to meet the needs and help develop current society
+            and globalization.
+          </p>
+        </div>
+        <div class="btn-aboutus">
+          <button><a href="#">Learn More</a></button>
+        </div>
+      </div>
+      <div class="contact-us-container">
+        <div class="contact-us">
+          <h1>OUR OFFICE</h1>
+          <div class="location-grid">
+            <img class="location" src="../src/icon/location.png" alt="" />
+            <div class="for-grid">
+              <a
+                href="https://maps.app.goo.gl/bHbq6sArx1D416c78"
+                class="navigation"
+                target="_blank"
+              >
+                Angkor Wat Siem Reap, <br />
+                Cambodia
+              </a>
+              <div class="developer">
+                <div class="admin-left">
+                  <a
+                    href="https://www.facebook.com/1BestPerson"
+                    target="_blank"
+                    title="facebook"
+                    >Admin San Sopheak</a
+                  >
+                  <a
+                    href="https://www.facebook.com/sam.mengly.2025"
+                    target="_blank"
+                    title="facebook"
+                    >Admin Sam Mengly</a
+                  >
+                  <a
+                    href="https://www.facebook.com/soth.lyheng"
+                    target="_blank"
+                    title="facebook"
+                    >Admin Soth Lyheng</a
+                  >
+                </div>
+                <div class="admin-right">
+                  <a
+                    href="https://www.facebook.com/siv.souymeymey"
+                    target="_blank"
+                    title="facebook"
+                    >Admin Siv Souymeymey</a
+                  >
+                  <a
+                    href="https://www.facebook.com/kimsaeng.souem"
+                    target="_blank"
+                    title="facebook"
+                    >Admin Soeum Kimseang</a
+                  >
+                  <a
+                    href="https://www.facebook.com/RenToDai"
+                    target="_blank"
+                    title="facebook"
+                    >Admin Samath Vathana</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <h1>CONTACT US</h1>
+          <div class="icon-grid">
+            <i class="bx bxl-github"></i>
+            <a
+              class="github-icon"
+              href="https://github.com/JohnBidden"
+              target="_blank"
+            >
+              <span>https://github.com/JohnBidden</span>
+            </a>
+          </div>
+          <hr />
+          <p class="last-text">
+            Inspire from Faculty of Enginneering website @2026
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!--------- JavaScript------------->
+    <script src="../script/general.js"></script>
+    <script src="../script/function/caesar.js"></script>
+    <script src="../script/function/generalShift.js"></script>
+    <script src="../script/function/affine.js"></script>
+    <script src="../script/function/transposition.js"></script>
+    <script src="../script/function/rsa.js"></script>
+  </body>
+</html>
